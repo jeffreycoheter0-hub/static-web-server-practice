@@ -18,3 +18,14 @@ const serveStatic = express.static(pathToFrontend);
 app.use(serveStatic);
 
 // other controllers 
+
+app.get('/api/hello', (req, res) => {
+    res.json({
+        message: "Hello from the controller!"
+    });
+});
+
+app.get('/api/users', (req, res) => {
+    const users = ["Jeff", "Alex", "Jordan"];
+    res.json(users);
+});
